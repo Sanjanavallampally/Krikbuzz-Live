@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krikbuzz Live | Cricket Centre</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-logo">K</div>
+        <div>
+            <h1>KRIKBUZZ <span>LIVE</span></h1>
+            <p>YOUR CRICKET. YOUR PASSION.</p>
+        </div>
+    </div>
+
+    <div class="connection-box">
+        <span class="status-dot"></span>
+        <span id="connection">Connecting...</span>
+    </div>
+</header>
+
+<main class="dashboard">
+
+    <!-- WELCOME -->
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">INTERNATIONAL T20 • DEMO MATCH</p>
+            <h2>Match Centre</h2>
+            <p class="muted">Live updates, match insights and fan experience</p>
+        </div>
+        <span class="live-label">
+            <span class="status-dot"></span> LIVE
+        </span>
+    </section>
+
+    <!-- MATCH SCOREBOARD -->
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">THE BIG MATCH</p>
+                <h2>Match Scoreboard</h2>
+            </div>
+        </div>
+
+        <div class="match-grid">
+
+            <!-- INDIA -->
+            <article class="team-card india-card">
+                <div class="team-top">
+                    <div class="flag-wrap">
+                        <svg class="flag" viewBox="0 0 60 40" role="img" aria-label="India flag">
+                            <rect width="60" height="13.34" fill="#FF9933"/>
+                            <rect y="13.33" width="60" height="13.34" fill="#FFFFFF"/>
+                            <rect y="26.66" width="60" height="13.34" fill="#138808"/>
+                            <circle cx="30" cy="20" r="5.2" fill="none" stroke="#000080" stroke-width="1.2"/>
+                            <circle cx="30" cy="20" r="1" fill="#000080"/>
+                            <g stroke="#000080" stroke-width=".55">
+                                <path d="M30 14.8V25.2 M24.8 20H35.2 M26.3 16.3L33.7 23.7 M33.7 16.3L26.3 23.7"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h3>INDIA</h3>
+                        <p class="team-subtitle">HOME TEAM</p>
+                    </div>
+                    <span class="team-code">IND</span>
+                </div>
+
+                <div class="team-score">
+                    <h2 id="score">Loading...</h2>
+                    <span id="india-status">LIVE INNINGS</span>
+                </div>
+
+                <div class="score-details">
+                    <span id="overs">Overs: --</span>
+                    <span id="run-rate">Run Rate: --</span>
+                </div>
+
+                <div class="team-bottom">
+                    <span>Latest delivery</span>
+                    <strong id="last-ball">Waiting for ball...</strong>
+                </div>
+            </article>
+
+            <!-- AUSTRALIA -->
+            <article class="team-card australia-card">
+                <div class="team-top">
+                    <div class="flag-wrap">
+                        <svg class="flag" viewBox="0 0 60 40" role="img" aria-label="Australia flag">
+                            <rect width="60" height="40" fill="#012169"/>
+                            <rect width="27" height="18" fill="#012169"/>
+                            <path d="M0 0L27 18 M27 0L0 18" stroke="#FFFFFF" stroke-width="4"/>
+                            <path d="M0 0L27 18 M27 0L0 18" stroke="#C8102E" stroke-width="1.7"/>
+                            <path d="M13.5 0V18 M0 9H27" stroke="#FFFFFF" stroke-width="6"/>
+                            <path d="M13.5 0V18 M0 9H27" stroke="#C8102E" stroke-width="2.5"/>
+                            <path d="M39 8L40.5 12.5L45 12.5L41.4 15.2L42.8 19.5L39 17L35.2 19.5L36.6 15.2L33 12.5L37.5 12.5Z" fill="#FFFFFF"/>
+                            <path d="M49 23L50 26L53 26L50.6 27.8L51.5 31L49 29.2L46.5 31L47.4 27.8L45 26L48 26Z" fill="#FFFFFF"/>
+                            <path d="M31 26L32 29L35 29L32.6 30.8L33.5 34L31 32.2L28.5 34L29.4 30.8L27 29L30 29Z" fill="#FFFFFF"/>
+                            <path d="M40 29L40.8 31L43 31L41.2 32.3L41.8 34.5L40 33.2L38.2 34.5L38.8 32.3L37 31L39.2 31Z" fill="#FFFFFF"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h3>AUSTRALIA</h3>
+                        <p class="team-subtitle">AWAY TEAM</p>
+                    </div>
+                    <span class="team-code">AUS</span>
+                </div>
+
+                <div class="team-score">
+                    <h2 id="opponent-score">Loading...</h2>
+                    <span>PREVIOUS INNINGS</span>
+                </div>
+
+                <div class="score-details">
+                    <span id="opponent-overs">Overs: --</span>
+                    <span id="target">Target: --</span>
+                </div>
+
+                <div class="team-bottom">
+                    <span>Match status</span>
+                    <strong>First innings completed</strong>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- NEXT OVER PREDICTION -->
+    <section class="prediction-banner">
+        <div class="prediction-icon">✦</div>
+
+        <div class="prediction-copy">
+            <p class="eyebrow">POWERED BY AI</p>
+            <h2>Next Over Prediction</h2>
+            <p id="prediction-details">Calculating prediction...</p>
+        </div>
+
+        <div class="prediction-result">
+            <strong id="prediction">--</strong>
+            <span>Predicted Runs</span>
+        </div>
+    </section>
+
+    <!-- BATTING AND BOWLING SCORECARDS -->
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">PLAYER PERFORMANCE</p>
+                <h2>Batting & Bowling</h2>
+            </div>
+        </div>
+
+        <div class="player-grid">
+
+            <!-- INDIA BATTING -->
+            <article class="panel">
+                <div class="panel-heading">
+                    <div class="mini-flag">
+                        <svg class="flag" viewBox="0 0 60 40" aria-label="India flag">
+                            <rect width="60" height="13.34" fill="#FF9933"/>
+                            <rect y="13.33" width="60" height="13.34" fill="#FFFFFF"/>
+                            <rect y="26.66" width="60" height="13.34" fill="#138808"/>
+                            <circle cx="30" cy="20" r="5" fill="none" stroke="#000080" stroke-width="1.3"/>
+                            <circle cx="30" cy="20" r="1" fill="#000080"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>India Batting</h3>
+                        <p>Batting scorecard</p>
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>BATSMAN</th>
+                                <th>R</th>
+                                <th>B</th>
+                                <th>4s</th>
+                                <th>6s</th>
+                                <th>SR</th>
+                            </tr>
+                        </thead>
+                        <tbody id="batting-scorecard">
+                            <tr><td colspan="6">Loading batsmen...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="table-note">R: Runs · B: Balls · SR: Strike Rate</p>
+            </article>
+
+            <!-- AUSTRALIA BOWLING -->
+            <article class="panel">
+                <div class="panel-heading">
+                    <div class="mini-flag">
+                        <svg class="flag" viewBox="0 0 60 40" aria-label="Australia flag">
+                            <rect width="60" height="40" fill="#012169"/>
+                            <rect width="27" height="18" fill="#012169"/>
+                            <path d="M0 0L27 18 M27 0L0 18" stroke="#FFFFFF" stroke-width="4"/>
+                            <path d="M0 0L27 18 M27 0L0 18" stroke="#C8102E" stroke-width="1.7"/>
+                            <path d="M13.5 0V18 M0 9H27" stroke="#FFFFFF" stroke-width="5"/>
+                            <path d="M13.5 0V18 M0 9H27" stroke="#C8102E" stroke-width="2"/>
+                            <path d="M43 8L45 14L51 14L46 18L48 24L43 20L38 24L40 18L35 14L41 14Z" fill="white"/>
+                            <circle cx="35" cy="32" r="2" fill="white"/>
+                            <circle cx="52" cy="31" r="2" fill="white"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3>Australia Bowling</h3>
+                        <p>Bowling scorecard</p>
+                    </div>
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>BOWLER</th>
+                                <th>O</th>
+                                <th>R</th>
+                                <th>W</th>
+                                <th>ECON</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bowling-scorecard">
+                            <tr><td colspan="5">Loading bowlers...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="table-note">O: Overs · R: Runs · W: Wickets</p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- TOP BATTERS AND TOP BOWLERS -->
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">PLAYER RANKINGS</p>
+                <h2>Top Performers</h2>
+            </div>
+        </div>
+
+        <div class="player-grid">
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div class="panel-icon gold">🏏</div>
+                    <div>
+                        <h3>Top Batters</h3>
+                        <p>Ranked by runs scored</p>
+                    </div>
+                </div>
+
+                <div id="batter-leaderboard" class="leaderboard-list">
+                    Waiting for batting data...
+                </div>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div class="panel-icon">🎯</div>
+                    <div>
+                        <h3>Top Bowlers</h3>
+                        <p>Ranked by wickets taken</p>
+                    </div>
+                </div>
+
+                <div id="bowler-leaderboard" class="leaderboard-list">
+                    Waiting for bowling data...
+                </div>
+            </article>
+
+        </div>
+    </section>
+    
+
+    <!-- PREDICTION LEADERBOARD AND COMMENTARY -->
+     
+    <section class="content-grid section">
+
+        <article class="panel">
+            <div class="panel-heading">
+                <div class="panel-icon">🏏</div>
+                <div>
+                    <h3>Ball-by-Ball Commentary</h3>
+                    <p>Latest match updates</p>
+                </div>
+            </div>
+
+            <div id="history" class="commentary-list">
+                Waiting for updates...
+            </div>
+        </article>
+
+    </section>
+
+    <!-- FAN CHAT AND MATCH AI -->
+    <section class="content-grid section">
+
+        <article class="panel">
+            <div class="panel-heading">
+                <div class="panel-icon">💬</div>
+                <div>
+                    <h3>Live Fan Chat</h3>
+                    <p>Connect with other cricket fans</p>
+                </div>
+            </div>
+
+            <div id="chat-messages" class="chat-messages">
+                Loading messages...
+            </div>
+
+            <div class="chat-compose">
+                <input type="text" id="chat-input"
+                       placeholder="Share your match thoughts...">
+                <button onclick="sendChatMessage()">Send</button>
+            </div>
+        </article>
+
+        <article class="panel ai-panel">
+            <div class="panel-heading">
+                <div class="panel-icon purple">✦</div>
+                <div>
+                    <h3>Ask the Match AI</h3>
+                    <p>Your intelligent cricket assistant</p>
+                </div>
+            </div>
+
+            <div class="ai-welcome">
+                <span>✦</span>
+                <p>Ask me about the score, run rate or match situation!</p>
+            </div>
+
+            <input type="text" id="match-question"
+                   placeholder="Ask something about the match...">
+
+            <button class="ask-button" onclick="askMatchQuestion()">
+                Ask AI <span>→</span>
+            </button>
+
+            <div id="match-answer" class="match-answer">
+                Your AI answer will appear here.
+            </div>
+        </article>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>🏏 KRIKBUZZ LIVE</p>
+        <span>Built with FastAPI • WebSockets • Gemini AI</span>
+        <small>Demonstration match data</small>
+    </footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
