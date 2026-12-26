@@ -31,26 +31,46 @@ class ChatMessageCreate(BaseModel):
     user_id: int
     message: str = Field(min_length=1, max_length=500)
 def moderate_message(message):
-    prompt = f""" you are a content moderator for a cricket fan chat application.
-    check the following message:"{message}"
-    Rules:
-    1. Block abusive language and personal insults
-    2. Block hate speech and threats
-    3. Block harrasment and Harmfull content
-    4. allow normal cricket discussion and Disagreements
-    5.Allow friendly jokes and sports criticism
-    Reply with only one word:
-    APPROVED or BLOCKED.
-    """
+    prompt = f"""
+You are a content moderator for a cricket fan chat application.
+
+Review this message:
+"{message}"
+
+Rules:
+1. Block abusive language and personal insults.
+2. Block hate speech and threats.
+3. Block harassment and harmful content.
+4. Allow normal cricket discussion and disagreements.
+5. Allow friendly jokes and sports criticism.
+
+Reply with exactly one word:
+APPROVED or BLOCKED.
+"""
+
     try:
         result = ask_gemini(prompt)
+
+        print("Moderation AI response:", repr(result))
+
+        if not result:
+            return "blocked"
+
         result = result.strip().upper()
+
         if result == "APPROVED":
             return "approved"
-        else:
+
+        if result == "BLOCKED":
             return "blocked"
+
+        print("Unexpected moderation response:", result)
+        return "blocked"
+
     except Exception as error:
-        print("AI Moderation Error:", error)
+        import traceback
+        print("AI Moderation Error:", repr(error))
+        traceback.print_exc()
         return "blocked"
 @router.post("/send")
 def send_message(
