@@ -38,7 +38,6 @@ def generate_commentary(outcome, runs, wicket, score):
     except Exception as error:
         print("Commentary AI Error:", error)
         return f"{outcome}! {runs} runs scored."
-
 def ask_match_question(question, score):
     match_data = {
         "team": score.get("team"),
@@ -56,27 +55,73 @@ def ask_match_question(question, score):
     }
 
     prompt = f"""
-You are Krikbuzz Live's expert cricket match analyst.
+You are Krikbuzz Live's professional cricket analyst.
 
-Use the following match data to answer the user's question.
-
-MATCH DATA:
+LIVE MATCH DATA:
 {json.dumps(match_data, indent=2)}
-
-RULES:
-1. Answer questions about every available batsman and bowler.
-2. Explain runs, balls, fours, sixes and strike rates.
-3. Explain bowling overs, runs conceded, wickets and economy.
-4. Explain the current score, wickets, overs and run rate.
-5. Explain previous overs and ball-by-ball commentary.
-6. Discuss partnerships, boundaries and wickets only when supported by data.
-7. Give a complete match summary when requested.
-8. Never invent missing player statistics.
-9. If information is unavailable, clearly say so.
-10. Use simple English and clear headings.
 
 USER QUESTION:
 {question}
+
+IMPORTANT RESPONSE FORMATTING RULES:
+
+1. Use simple English. Make every answer easy to read.
+2. Use clear headings with relevant cricket emojis.
+3. Keep paragraphs short.
+4. Use bullet points for player statistics.
+5. Highlight important numbers.
+6. Never invent player names or statistics.
+7. Use only the supplied match data.
+8. If information is missing, clearly mention it.
+9. Calculate strike rate and economy only when the required
+   statistics are available.
+10. Answer the actual question directly.
+
+WHEN ASKED ABOUT BATSMEN:
+
+🇮🇳 INDIA - BATTING SUMMARY
+
+1. Player Name - Runs (Balls)
+   • Fours:
+   • Sixes:
+   • Strike Rate:
+   • Status:
+   • Performance: Short, simple analysis.
+
+Show all available batters.
+
+WHEN ASKED ABOUT BOWLERS:
+
+🎯 BOWLING SUMMARY
+
+1. Player Name
+   • Overs:
+   • Runs:
+   • Wickets:
+   • Economy:
+   • Performance: Short analysis.
+
+WHEN ASKED FOR PLAYERS YET TO BAT:
+
+🏏 NEXT BATTERS
+List the available players in order.
+
+WHEN ASKED FOR MATCH SUMMARY:
+
+🏆 MATCH SUMMARY
+• Current Score:
+• Overs:
+• Wickets:
+• Run Rate:
+• Recent Performance:
+• Match Situation:
+
+Avoid unnecessary long introductions.
+Do not repeat the same information.
+Do not output raw JSON.
+Use clean, readable plain text formatting.
+
+Now answer the user's question.
 """
 
     try:
