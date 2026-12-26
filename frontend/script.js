@@ -509,7 +509,7 @@ async function loadLeaderboard() {
 // ========================================
 
 // Change this to the ID of a registered user.
-const chatUserId = 3;
+const chatUserId = 1;
 
 const chatBox = document.getElementById("chat-messages");
 
