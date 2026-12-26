@@ -127,5 +127,7 @@ Now answer the user's question.
     try:
         return ask_gemini(prompt)
     except Exception as error:
-        print("Ask Match AI Error:", error)
+        import traceback
+        print("Ask Match AI Error:",repr(error))
+        traceback.print_exc()
         return "Sorry, the Match AI is temporarily unavailable. Please try again."
