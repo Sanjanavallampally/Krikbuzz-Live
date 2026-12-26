@@ -3,6 +3,6 @@ uvicorn
 sqlalchemy
 python-jose[cryptography]
 passlib[bcrypt]
-python-multiparts
+python-multipart
 google-genai
 python-dotenv
