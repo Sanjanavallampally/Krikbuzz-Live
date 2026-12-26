@@ -1,6 +1,5 @@
                                            **Krikbuzz Live – Live Cricket Match Centre with AI**
 Krikbuzz Live is a full-stack cricket match centre that provides live-style cricket score updates, ball-by-ball commentary, match predictions, fan interaction and AI-powered assistance.
-
 Features:
 - Live Scoreboard: Displays runs, wickets, overs and run rate.
 - Real-Time Updates: WebSocket-based live score updates.
@@ -10,7 +9,7 @@ Features:
 - AI Commentary: AI-generated cricket commentary using Google Gemini.
 - Fan Chat: Real-time fan communication with message moderation.
 - AI Match Assistant: Ask questions about the match and receive AI-powered answers.
-
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 Technologies Used:
 Frontend:
 - HTML
@@ -25,7 +24,7 @@ AI Integration:
 - Google Gemini API
 Database:
 - SQLite
-
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 Project Structure:
 Krikbuzz_Live/
 │
@@ -51,6 +50,7 @@ Krikbuzz_Live/
 ├── .gitignore
 └── test_ws.py
 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
 Installation and Setup:
 1. Clone the repository
   git clone https://github.com/Sanjanavallampally/Krikbuzz-Live.git
@@ -72,7 +72,7 @@ Installation and Setup:
   API Documentation: http://127.0.0.1:8000/docs
 7. Run the frontend
   Open "frontend/index.html" using VS Code Live Server.
-
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
 How It Works:
 Krikbuzz Live uses a Python FastAPI backend to manage match updates and application features. WebSockets deliver real-time updates to connected frontend clients. AI integration provides cricket commentary and match assistance.
 Note: The current match scoreboard uses simulated cricket data for demonstration purposes, not an official live cricket data feed.
@@ -80,10 +80,20 @@ Note: The current match scoreboard uses simulated cricket data for demonstration
 Project Objective:
 To build an interactive cricket platform that combines real-time web technologies, AI-powered features and an engaging fan experience.
 
-Developer:
-Developed as a Full Stack Developer project.
-GitHub Repository: https://github.com/Sanjanavallampally/Krikbuzz-Live
+--------------------------------------------------------------------------------------------------------------------------------------------
+##  Project Screenshots
 
----
+### 1. Main Dashboard
+![Dashboard](screenshots/dashboard.png)
 
-Krikbuzz Live – Your Cricket. Your Passion. 🏏
+### 2. Match Scoreboard
+![Scoreboard](screenshots/scoreboard.png)
+
+### 3. Batting and Bowling
+![Batting and Bowling](screenshots/batting-bowling.png)
+
+### 4. Ball-by-Ball Commentary
+![Commentary](screenshots/commentary.png)
+
+### 5. Fan Chat and AI Assistant
+![Fan Chat and AI](screenshots/fan-chat-ai.png)
