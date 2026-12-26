@@ -1,4 +1,5 @@
-const API = "http://127.0.0.1:8000";
+const API = "https://krikbuzz-live-api-dyhk.onrender.com";
+const WS_URL = API.replace(/^http/, "ws");
 
 const connection = document.getElementById("connection");
 
@@ -10,7 +11,7 @@ const connection = document.getElementById("connection");
 const protocol = location.protocol === "https:" ? "wss:" : "ws:";
 
 const ws = new WebSocket(
-    `${protocol}//127.0.0.1:8000/ws/live-score`
+    `${WS_URL}/ws/live-score`
 );
 
 ws.onopen = () => {
@@ -570,7 +571,7 @@ const chatProtocol =
     location.protocol === "https:" ? "wss:" : "ws:";
 
 const chatSocket = new WebSocket(
-    `${chatProtocol}//127.0.0.1:8000/chat/ws`
+    `${WS_URL}/chat/ws`
 );
 
 
